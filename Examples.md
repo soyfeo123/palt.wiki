@@ -133,3 +133,25 @@ The way to make UI update is by adding a prefix to properties and setting the pr
 ["hook.Text"] = "Coins"
 ```
 Now the text will automatically update according to the Coins hook!
+
+# Events
+With what you know right now, there's no way to make buttons work, because you can't make events!
+
+But there is a solution.
+
+See this code:
+```
+Palt.createElement("TextButton", {
+    Name = "Button",
+    ["Palt.MouseButton1Down"] = function()
+        print("Button pressed!")
+    end
+}, {})
+```
+**I'm familiar with the Name property, but the Palt.MouseButton1Down property doesn't exist, doesn't it?**
+
+You're right. It doesn't exist. But it is a Palt event declaration!
+
+Basically, to tie events to a certain element, you create a property with the prefix "Palt." and the event name.
+
+The property value then can be the function to be executed.
