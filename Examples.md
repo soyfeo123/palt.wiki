@@ -33,7 +33,7 @@ As you can see, we're calling the `createElement` function. This creates... well
 
 That function takes in 3 arguments, the first one being the Tag (aka the custom component name or GuiObject name), the second one being the properties, and the last one being children, a table of Palt elements to be nested inside of the element.
 
-Note that ALL Palt elements should have a Name property!
+Note that ALL Palt elements should have a Name property, unless you're creating a custom component!
 
 Then, we're calling the `root:render` function. This... renders... I mean what else did you expect it to do, solve world hunger?
 
@@ -42,3 +42,60 @@ This takes in the provided Palt element and renders it to the root.
 Now, execute the code and you should see a TextLabel saying "Hello! How are you doing today?" if everything worked normally!
 
 Congrats! You just made your first Palt UI!
+
+# Palt Components
+As you have seen in the last tutorial, we made a Palt component using this:
+```
+local hello = Palt.createElement("TextLabel", {Name = "Hello", Text = "Hello! How are you doing today?"}, {})
+```
+We created a variable and stored a Palt element inside of it.
+
+Now, this is cool and all, but it lacks reusability, and that's the whole point of React/Palt.
+
+The solution?
+
+**Custom Components!**
+
+Here's a basic Palt custom component:
+```
+function Hello(props)
+    return Palt.createElement("TextLabel", {Name = "Hello", Text = "Hello! How are you doing today?"}, {})
+end
+```
+_Functions?_
+
+Yes, functions. Just like in React, Palt lets you make components using functions.
+
+You may see that there is a `props` parameter in the Hello function. Those are the properties specified.
+
+The parameter is **mandatory, even if you don't use properties in the component**!
+
+***
+
+So we have just made a function, but Palt doesn't know what to do with it!
+
+We can't just type in `Palt.createElement("Hello", {}, {})`, Palt doesn't know that the Hello function even exists!
+
+Solution: `Palt.defineElement()`!
+
+Basically, this tells Palt "Oi Palt! There's a new element in town, so if the tag is the custom element then make it the custom element!"
+
+The usage is as follows:
+```
+Palt.defineElement("Hello", Hello)
+```
+The 1st parameter is the custom component's tag. Self-explanatory.
+
+The second parameter though, can be misleading. It is not a variable, but a function. You pass in a **FUNCTION** with a `props` parameter and return type of PaltComponents.
+
+***
+
+Now, after defining the element **only now** can we type in `Palt.createElement("Hello", {}, {})`.
+
+_Note that we didn't put a Name property, since this is a custom component and does not represent a GuiObject!_
+
+Now put it all together and type this in:
+```
+root:render(Palt.createElement("Hello", {}, {}))
+```
+Execute it and it should be the same exact UI as before.
