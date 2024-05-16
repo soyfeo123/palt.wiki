@@ -99,3 +99,37 @@ Now put it all together and type this in:
 root:render(Palt.createElement("Hello", {}, {}))
 ```
 Execute it and it should be the same exact UI as before.
+
+You can use Custom Components to make making UI easier!
+
+# Hooks
+Hooks are a way of updating UI automatically.
+
+Create a hook using `Palt.createHook("hook id", (hook's default value))`.
+
+This tells Palt: "Palt, add this hook to your list and have it ready for use!"
+
+Afterwards, from anywhere you can type in `Palt.setHook("hook id", (hook value))` or `Palt.getHook("hook id")`.
+
+setHook usage:
+```
+Palt.setHook("Coins", 5)
+```
+getHook usage:
+```
+print("User coins: "..Palt.getHook("Coins"))
+```
+
+But what about using it in UI?
+
+If you do this in a element's properties:
+```
+Text = Palt.getHook("Coins")
+```
+the property won't update!
+
+The way to make UI update is by adding a prefix to properties and setting the property value to the hook's id, like this:
+```
+["hook.Text"] = "Coins"
+```
+Now the text will automatically update according to the Coins hook!
