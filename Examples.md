@@ -155,3 +155,16 @@ You're right. It doesn't exist. But it is a Palt event declaration!
 Basically, to tie events to a certain element, you create a property with the prefix "Palt." and the event name.
 
 The property value then can be the function to be executed.
+
+The events are not just limited to the mouse click event, it's all of the ROBLOX events that can be attached to the UI object, like:
+
+- MouseEnter
+- MouseLeave
+- MouseStay
+- MouseButton1Down
+- MouseButton1Up
+- MouseButton2Down
+
+and more!
+
+(Note that some events are specific to certain object types only.)
